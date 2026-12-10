@@ -264,11 +264,15 @@ body {
     min-height: 210px;
     padding: 24px 16px;
 
-    background: var(--bg);
+    background:
+        radial-gradient(circle at 50% 0%,
+            color-mix(in srgb, var(--accent) 14%, transparent),
+            transparent 70%),
+        var(--bg);
     border: 1px solid var(--line);
     border-radius: var(--radius);
 
-    transition: border-color 0.2s ease;
+    transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .output-display[data-state="red"] { --accent: var(--red); }
@@ -370,25 +374,34 @@ body {
 
 
 /* =================================
-   Controls
+   Palette + Sliders
 ================================= */
 
-.buttons {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+.palette-panel,
+.brightness-panel {
+    min-width: 0;
 }
 
-button {
-    --mode-color: var(--neutral);
+.brightness-panel {
+    grid-column: 1 / -1;
+}
 
+.swatches {
     display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 10px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+}
 
-    min-height: 44px;
-    padding: 0 11px;
+.swatch {
+    --swatch: var(--neutral);
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: stretch;
+
+    min-height: 0;
+    padding: 6px;
 
     background: transparent;
     border: 1px solid var(--line);
@@ -396,65 +409,134 @@ button {
 
     color: var(--text);
     font: inherit;
-    font-size: 11px;
     text-align: left;
 
     cursor: pointer;
     transition:
         background 0.15s ease,
-        border-color 0.15s ease,
-        color 0.15s ease;
+        border-color 0.15s ease;
 }
 
-button[data-color="red"] { --mode-color: var(--red); }
-button[data-color="green"] { --mode-color: var(--green); }
-button[data-color="blue"] { --mode-color: var(--blue); }
-button[data-color="yellow"] { --mode-color: var(--yellow); }
-button[data-color="purple"] { --mode-color: var(--purple); }
+.swatch-chip {
+    display: block;
+    height: 26px;
 
-button:hover {
+    background: var(--swatch);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius);
+}
+
+.swatch-name {
+    overflow: hidden;
+
+    color: var(--text-mute);
+    font-size: 8px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.swatch:hover {
     background: var(--surface-raised);
-    border-color: color-mix(in srgb, var(--mode-color) 40%, var(--line));
+    border-color: color-mix(in srgb, var(--swatch) 50%, var(--line));
 }
 
-button:focus-visible {
+.swatch:focus-visible {
     outline: 1px solid var(--text);
     outline-offset: 2px;
 }
 
-.button-index {
-    color: var(--text-mute);
-    font-size: 9px;
-    font-variant-numeric: tabular-nums;
+.swatch[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--swatch) 12%, transparent);
+    border-color: color-mix(in srgb, var(--swatch) 65%, var(--line));
 }
 
-.button-name {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+.swatch[aria-pressed="true"] .swatch-chip {
+    border-color: var(--text);
 }
 
-.button-mark {
-    display: inline-flex;
-    color: var(--mode-color);
-}
-
-.button-mark svg {
-    display: block;
-    width: 14px;
-    height: 14px;
-}
-
-button[aria-pressed="true"] {
-    background: color-mix(in srgb, var(--mode-color) 14%, transparent);
-    border-color: color-mix(in srgb, var(--mode-color) 55%, var(--line));
+.swatch[aria-pressed="true"] .swatch-name {
     color: var(--text);
 }
 
-button[aria-pressed="true"] .button-index,
-button[aria-pressed="true"] .button-mark {
-    color: var(--mode-color);
-    opacity: 1;
+.sliders {
+    display: grid;
+    gap: 12px;
+}
+
+.slider-row {
+    --slider-color: var(--neutral);
+
+    display: grid;
+    grid-template-columns: 14px 1fr 34px;
+    align-items: center;
+    gap: 12px;
+}
+
+.slider-r { --slider-color: var(--red); }
+.slider-g { --slider-color: var(--green); }
+.slider-b { --slider-color: var(--blue); }
+
+.slider-label {
+    color: var(--slider-color);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.slider-value {
+    color: var(--text-mute);
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+input[type="range"].slider {
+    -webkit-appearance: none;
+    appearance: none;
+
+    width: 100%;
+    height: 2px;
+    margin: 0;
+
+    background: var(--line);
+    border-radius: 0;
+
+    cursor: pointer;
+}
+
+input[type="range"].slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+
+    width: 14px;
+    height: 14px;
+
+    background: var(--slider-color);
+    border: 2px solid var(--bg);
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 1px var(--slider-color);
+}
+
+input[type="range"].slider::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+
+    background: var(--slider-color);
+    border: 2px solid var(--bg);
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 1px var(--slider-color);
+}
+
+input[type="range"].slider::-moz-range-track {
+    height: 2px;
+    background: var(--line);
+}
+
+input[type="range"].slider:focus-visible {
+    outline: 1px solid var(--text);
+    outline-offset: 4px;
 }
 
 .control-note {
@@ -524,8 +606,8 @@ button[aria-pressed="true"] .button-mark {
         border-bottom: 0;
     }
 
-    .buttons {
-        grid-template-columns: 1fr;
+    .swatches {
+        grid-template-columns: repeat(3, 1fr);
     }
 
     .brand h1 {

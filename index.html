@@ -37,7 +37,7 @@
 
             <div class="system-label">
                 <span class="status-dot" aria-hidden="true"></span>
-                <span>Local UI</span>
+                <span id="linkLabel">MQTT · offline</span>
             </div>
 
         </header>
@@ -60,7 +60,7 @@
 
             <div class="overview-item">
                 <span class="eyebrow">Interface</span>
-                <span class="overview-value">V1.0</span>
+                <span class="overview-value">V1.1</span>
                 <span class="subtext">Web controller</span>
             </div>
 
@@ -123,84 +123,55 @@
             </section>
 
 
-            <!-- CONTROL -->
-            <section class="panel control-panel" aria-labelledby="sourceTitle">
+            <!-- PALETTE -->
+            <section class="panel palette-panel" aria-labelledby="paletteTitle">
 
                 <div class="panel-header">
-                    <span class="eyebrow" id="sourceTitle">Source</span>
-                    <span class="panel-meta">06 modes</span>
+                    <span class="eyebrow" id="paletteTitle">Palette</span>
+                    <span class="panel-meta">15 colors</span>
                 </div>
 
-                <div class="buttons" role="group" aria-label="Light source">
+                <div class="swatches" id="swatchGrid" role="group" aria-label="Color palette"></div>
 
-                    <button type="button" data-color="red" aria-pressed="false">
-                        <span class="button-index" aria-hidden="true">01</span>
-                        <span class="button-name">Red</span>
-                        <span class="button-mark" aria-hidden="true">
-                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
-                                <circle cx="8" cy="8" r="4.5" />
-                            </svg>
-                        </span>
-                    </button>
+                <p class="control-note">Pilih warna dari palet, lalu atur kecerahannya di bawah.</p>
 
-                    <button type="button" data-color="green" aria-pressed="false">
-                        <span class="button-index" aria-hidden="true">02</span>
-                        <span class="button-name">Green</span>
-                        <span class="button-mark" aria-hidden="true">
-                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
-                                <rect x="3.5" y="3.5" width="9" height="9" />
-                            </svg>
-                        </span>
-                    </button>
+            </section>
 
-                    <button type="button" data-color="blue" aria-pressed="false">
-                        <span class="button-index" aria-hidden="true">03</span>
-                        <span class="button-name">Blue</span>
-                        <span class="button-mark" aria-hidden="true">
-                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"
-                                stroke-linejoin="round">
-                                <path d="M8 3 13 12.5H3Z" />
-                            </svg>
-                        </span>
-                    </button>
 
-                    <button type="button" data-color="yellow" aria-pressed="false">
-                        <span class="button-index" aria-hidden="true">04</span>
-                        <span class="button-name">Yellow</span>
-                        <span class="button-mark" aria-hidden="true">
-                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"
-                                stroke-linejoin="round">
-                                <path d="M8 2.5 13.5 8 8 13.5 2.5 8Z" />
-                            </svg>
-                        </span>
-                    </button>
+            <!-- BRIGHTNESS -->
+            <section class="panel brightness-panel" aria-labelledby="brightnessTitle">
 
-                    <button type="button" data-color="purple" aria-pressed="false">
-                        <span class="button-index" aria-hidden="true">05</span>
-                        <span class="button-name">Purple</span>
-                        <span class="button-mark" aria-hidden="true">
-                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"
-                                stroke-linejoin="round">
-                                <path d="M8 2.5 12.8 5.25v5.5L8 13.5 3.2 10.75v-5.5Z" />
-                            </svg>
-                        </span>
-                    </button>
+                <div class="panel-header">
+                    <span class="eyebrow" id="brightnessTitle">Brightness</span>
+                    <span class="panel-meta">0 – 255</span>
+                </div>
 
-                    <button type="button" data-color="off" aria-pressed="true">
-                        <span class="button-index" aria-hidden="true">06</span>
-                        <span class="button-name">Off</span>
-                        <span class="button-mark" aria-hidden="true">
-                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"
-                                stroke-linecap="round">
-                                <path d="M8 2.5v5" />
-                                <path d="M11.7 4.5a5 5 0 1 1-7.4 0" />
-                            </svg>
-                        </span>
-                    </button>
+                <div class="sliders">
+
+                    <div class="slider-row slider-r">
+                        <span class="slider-label">R</span>
+                        <input type="range" min="0" max="255" value="0" step="1" id="sliderR" class="slider"
+                            aria-label="Brightness red">
+                        <span class="slider-value" id="sliderValR">000</span>
+                    </div>
+
+                    <div class="slider-row slider-g">
+                        <span class="slider-label">G</span>
+                        <input type="range" min="0" max="255" value="0" step="1" id="sliderG" class="slider"
+                            aria-label="Brightness green">
+                        <span class="slider-value" id="sliderValG">000</span>
+                    </div>
+
+                    <div class="slider-row slider-b">
+                        <span class="slider-label">B</span>
+                        <input type="range" min="0" max="255" value="0" step="1" id="sliderB" class="slider"
+                            aria-label="Brightness blue">
+                        <span class="slider-value" id="sliderValB">000</span>
+                    </div>
 
                 </div>
 
-                <p class="control-note">Select a source to change the light state.</p>
+                <p class="control-note">Geser slider untuk mengatur kecerahan tiap channel secara bebas.</p>
 
             </section>
 
@@ -210,11 +181,15 @@
         <!-- FOOTER -->
         <footer class="footer">
             <span>ESP32 / RGB controller</span>
-            <span>V1.0</span>
+            <span>V1.1</span>
         </footer>
 
     </main>
 
+    <!-- MQTT.js: komunikasi WebSocket ke broker -->
+    <script src="https://unpkg.com/mqtt@5.10.4/dist/mqtt.min.js"></script>
+    <!-- Konfigurasi broker & topik -->
+    <script src="config.js"></script>
     <script src="script.js"></script>
 
 </body>
